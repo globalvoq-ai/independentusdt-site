@@ -1,598 +1,773 @@
 <!doctype html>
-<html lang="en">
+<html lang="az">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IndependentUSDT project information and testnet disclosure.">
-  <title>IndependentUSDT — Project Information</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1724">
+<title>IndependentUSDT Wallet & DEX</title>
 
-  <style>
-    :root {
-      color-scheme: light;
-      --ink:#172033;
-      --muted:#657087;
-      --line:#e5e9f0;
-      --accent:#176b55;
-      --pale:#eef7f3;
-    }
-
-    * {
-      box-sizing:border-box;
-    }
-
-    body {
-      margin:0;
-      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-      color:var(--ink);
-      background:#f6f8fb;
-    }
-
-    header {
-      background:#10251f;
-      color:white;
-      padding:46px 20px 40px;
-    }
-
-    .wrap {
-      width:min(920px, calc(100% - 32px));
-      margin:auto;
-    }
-
-    .eyebrow {
-      color:#b9dfd1;
-      font-size:.82rem;
-      font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-    }
-
-    h1 {
-      margin:10px 0 8px;
-      font-size:clamp(2rem,6vw,3.2rem);
-      line-height:1.1;
-    }
-
-    header p {
-      max-width:650px;
-      margin:0;
-      color:#d6e4de;
-    }
-
-    main {
-      padding:28px 0 48px;
-    }
-
-    .notice {
-      background:#fff8e8;
-      border:1px solid #f0d9a6;
-      border-radius:14px;
-      padding:16px 18px;
-      margin-bottom:20px;
-    }
-
-    .notice strong {
-      display:block;
-      margin-bottom:4px;
-    }
-
-    .card {
-      background:white;
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:22px;
-      margin:16px 0;
-      box-shadow:0 5px 20px rgba(20,35,60,.04);
-    }
-
-    h2 {
-      font-size:1.2rem;
-      margin:0 0 12px;
-    }
-
-    dl {
-      display:grid;
-      grid-template-columns:minmax(125px,.7fr) 1.5fr;
-      gap:10px 18px;
-      margin:0;
-    }
-
-    dt {
-      color:var(--muted);
-    }
-
-    dd {
-      margin:0;
-      font-weight:600;
-      overflow-wrap:anywhere;
-    }
-
-    .tag {
-      display:inline-block;
-      background:var(--pale);
-      color:var(--accent);
-      padding:4px 10px;
-      border-radius:999px;
-      font-size:.85rem;
-      font-weight:700;
-    }
-
-    footer {
-      color:var(--muted);
-      text-align:center;
-      padding:22px 16px 34px;
-      font-size:.9rem;
-    }
-
-    a {
-      color:var(--accent);
-    }
-
-    #pool-price {
-      color:var(--accent);
-      overflow-wrap:anywhere;
-    }
-
-    #pool-address {
-      overflow-wrap:anywhere;
-    }
-
-    #pool-status {
-      color:var(--muted);
-      overflow-wrap:anywhere;
-    }
-
-    @media (max-width:560px) {
-      dl {
-        grid-template-columns:1fr;
-        gap:2px;
-      }
-
-      dd {
-        margin-bottom:10px;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1724;color:#f3f7fb;font:15px/1.5 system-ui,Arial}
+.wrap{max-width:720px;margin:22px auto;padding:0 14px 40px}
+header,.panel{background:#14263a;border:1px solid #29435b;border-radius:18px;padding:18px;margin:12px 0}
+h1{margin:0;font-size:27px}
+h2{font-size:18px;margin:0 0 12px}
+.muted,.small{color:#a8bacb}
+.small{font-size:12px}
+.notice{background:#302b20;border:1px solid #806b39;color:#f5dda4;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff18;align-items:center}
+.row:last-child{border:0}
+.big{font-size:27px;font-weight:800;overflow-wrap:anywhere}
+.addr{background:#0b1a29;padding:11px;border-radius:10px;overflow-wrap:anywhere;word-break:break-all;color:#9de5cc}
+label{display:block;color:#a8bacb;margin:12px 0 5px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #38536d;background:#0b1a29;color:white;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:11px;background:#18b88a;color:#03251d;font-weight:800;font-size:15px;margin-top:10px}
+button.secondary{background:#304a63;color:white}
+button:disabled{opacity:.45}
+.status{padding:11px;background:#0b1a29;border:1px solid #29445d;border-radius:10px;margin-top:10px;overflow-wrap:anywhere;color:#bdebdc;font-size:13px}
+.error{color:#ff8585!important}
+.hidden{display:none!important}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1}
+.active{outline:2px solid #8fe0c2}
+a{color:#8cc9ff}
+#price{overflow-wrap:anywhere;text-align:right}
+</style>
 </head>
 
 <body>
-
-  <header>
-    <div class="wrap">
-      <div class="eyebrow">Project information</div>
-
-      <h1>IndependentUSDT</h1>
-
-      <p>
-        Information about an independently issued token
-        project on the TRON Nile test network.
-      </p>
-    </div>
-  </header>
-
-  <main class="wrap">
-
-    <section class="notice" aria-label="Important disclosure">
-      <strong>Important disclosure</strong>
-
-      IndependentUSDT is an independent test/demo token.
-      It is not issued, endorsed, guaranteed, or affiliated
-      with Tether or the official USDT token.
-
-      It is not a bank deposit, does not represent a claim
-      on reserves, and has no promised redemption or
-      monetary value.
-    </section>
-
-    <section class="card">
-      <h2>Token details</h2>
-
-      <dl>
-        <dt>Project name</dt>
-        <dd>IndependentUSDT</dd>
-
-        <dt>Network</dt>
-        <dd>TRON Nile Testnet</dd>
-
-        <dt>Token standard</dt>
-        <dd>TRC-20</dd>
-
-        <dt>Token symbol</dt>
-        <dd>USDT (test token; independent)</dd>
-
-        <dt>Decimals</dt>
-        <dd>6</dd>
-
-        <dt>Total supply</dt>
-        <dd>10,000,000,000</dd>
-
-        <dt>Contract address</dt>
-        <dd>TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9</dd>
-      </dl>
-    </section>
-
-    <section class="card">
-      <h2>Purpose</h2>
-
-      <p>
-        IndependentUSDT is presented for development,
-        testing, and demonstration on the TRON Nile
-        test network.
-
-        Users should verify the network and contract
-        address before interacting with any token
-        bearing a similar name or symbol.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>Contact</h2>
-
-      <p>
-        Project contact: to be added after the official
-        project email is confirmed.
-      </p>
-
-      <p>
-        Official project links will be published here
-        only after they are created and verified.
-      </p>
-    </section>
-
-    <section class="card" id="independent-price">
-
-      <h2>IndependentUSDT Market Price</h2>
-
-      <p>Network: TRON Nile Testnet</p>
-
-      <p>
-        Pool:
-        <span id="pool-address">Searching...</span>
-      </p>
-
-      <h3 id="pool-price">Loading price...</h3>
-
-      <p id="pool-status">Connecting to Nile...</p>
-
-      <small>
-        Indicative DEX pool ratio.
-        Not a USD redemption price.
-      </small>
-
-    </section>
-
-  </main>
-
-  <footer>
-    IndependentUSDT is an independent project
-    and is not affiliated with Tether.
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/tronweb@6.5.0/dist/TronWeb.js"></script>
-
-  <script>
-  (async function () {
-
-    const TOKEN =
-      "TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9";
-
-    const USDT =
-      "TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf";
-
-    const FACTORY =
-      "THomLGMLhAjMecQf9FQjbZ8a1RtwsZLrGE";
-
-    const status =
-      document.getElementById("pool-status");
-
-    const price =
-      document.getElementById("pool-price");
-
-    const pairText =
-      document.getElementById("pool-address");
-
-    const factoryABI = [{
-      type:"function",
-      name:"getPair",
-      stateMutability:"view",
-      inputs:[
-        {name:"tokenA",type:"address"},
-        {name:"tokenB",type:"address"}
-      ],
-      outputs:[
-        {name:"pair",type:"address"}
-      ]
-    }];
-
-    const pairABI = [
-      {
-        type:"function",
-        name:"getReserves",
-        stateMutability:"view",
-        inputs:[],
-        outputs:[
-          {name:"reserve0",type:"uint112"},
-          {name:"reserve1",type:"uint112"},
-          {name:"timestamp",type:"uint32"}
-        ]
-      },
-      {
-        type:"function",
-        name:"token0",
-        stateMutability:"view",
-        inputs:[],
-        outputs:[
-          {name:"",type:"address"}
-        ]
-      },
-      {
-        type:"function",
-        name:"token1",
-        stateMutability:"view",
-        inputs:[],
-        outputs:[
-          {name:"",type:"address"}
-        ]
-      }
-    ];
-
-    const tokenABI = [{
-      type:"function",
-      name:"decimals",
-      stateMutability:"view",
-      inputs:[],
-      outputs:[
-        {name:"",type:"uint8"}
-      ]
-    }];
-
-    try {
-
-      const TronWebClass =
-        window.TronWeb?.TronWeb ||
-        window.TronWeb?.default ||
-        window.TronWeb;
-
-      if (typeof TronWebClass !== "function") {
-        throw new Error(
-          "TronWeb library failed to load."
-        );
-      }
-
-      const tronWeb = new TronWebClass({
-        fullHost:"https://nile.trongrid.io"
-      });
-
-      function normalize(value) {
-
-        if (typeof value !== "string" || !value) {
-          throw new Error("Invalid address.");
-        }
-
-        if (value.startsWith("T")) {
-          if (!tronWeb.isAddress(value)) {
-            throw new Error("Invalid TRON address.");
-          }
-          return value;
-        }
-
-        let hex = value.replace(/^0x/i,"");
-
-        if (hex.length === 40) {
-          hex = "41" + hex;
-        }
-
-        return tronWeb.address.fromHex(hex);
-      }
-
-      if (
-        !tronWeb.isAddress(TOKEN) ||
-        !tronWeb.isAddress(USDT) ||
-        !tronWeb.isAddress(FACTORY)
-      ) {
-        throw new Error(
-          "Invalid configured contract address."
-        );
-      }
-
-      status.textContent =
-        "Searching for the V2 pair...";
-
-      const factory = await tronWeb.contract(
-        factoryABI,
-        FACTORY
-      );
-
-      const raw = await factory
-        .getPair(TOKEN, USDT)
-        .call();
-
-      if (
-        typeof raw === "string" &&
-        /^(0x)?(41)?0{40}$/i.test(raw)
-      ) {
-
-        pairText.textContent = "Not found";
-
-        price.textContent = "No pool";
-
-        status.textContent =
-          "No V2 pair found for these token addresses.";
-
-        return;
-      }
-
-      const pairAddress = normalize(raw);
-
-      if (!tronWeb.isAddress(pairAddress)) {
-        throw new Error(
-          "Invalid Pair address."
-        );
-      }
-
-      pairText.textContent = pairAddress;
-
-      const pair = await tronWeb.contract(
-        pairABI,
-        pairAddress
-      );
-
-      const [a,b] = await Promise.all([
-        pair.token0().call(),
-        pair.token1().call()
-      ]);
-
-      const token0 = normalize(a);
-      const token1 = normalize(b);
-
-      const validPair =
-        (
-          token0 === TOKEN &&
-          token1 === USDT
-        ) ||
-        (
-          token0 === USDT &&
-          token1 === TOKEN
-        );
-
-      if (!validPair) {
-        throw new Error(
-          "Pair token addresses do not match."
-        );
-      }
-
-      const [contract0,contract1] =
-        await Promise.all([
-          tronWeb.contract(tokenABI,token0),
-          tronWeb.contract(tokenABI,token1)
-        ]);
-
-      const [d0,d1] = await Promise.all([
-        contract0.decimals().call(),
-        contract1.decimals().call()
-      ]);
-
-      const decimals0 = Number(d0.toString());
-      const decimals1 = Number(d1.toString());
-
-      if (
-        !Number.isInteger(decimals0) ||
-        !Number.isInteger(decimals1) ||
-        decimals0 < 0 ||
-        decimals1 < 0 ||
-        decimals0 > 255 ||
-        decimals1 > 255
-      ) {
-        throw new Error(
-          "Invalid token decimals."
-        );
-      }
-
-      async function updatePrice() {
-
-        const reserves =
-          await pair.getReserves().call();
-
-        const reserve0 =
-          reserves.reserve0 ?? reserves[0];
-
-        const reserve1 =
-          reserves.reserve1 ?? reserves[1];
-
-        if (
-          reserve0 == null ||
-          reserve1 == null
-        ) {
-          throw new Error(
-            "Invalid pool reserves."
-          );
-        }
-
-        const r0 =
-          Number(reserve0.toString()) /
-          Math.pow(10,decimals0);
-
-        const r1 =
-          Number(reserve1.toString()) /
-          Math.pow(10,decimals1);
-
-        if (r0 <= 0 || r1 <= 0) {
-
-          price.textContent = "No liquidity";
-
-          status.textContent =
-            "Pool reserves are empty.";
-
-          return;
-        }
-
-        const ratio =
-          token0 === TOKEN
-          ? r1 / r0
-          : r0 / r1;
-
-        if (
-          !Number.isFinite(ratio) ||
-          ratio <= 0
-        ) {
-          throw new Error(
-            "Invalid pool ratio."
-          );
-        }
-
-        price.textContent =
-          "1 IndependentUSDT = " +
-          ratio.toFixed(8) +
-          " test USDT";
-
-        status.textContent =
-          "Updated: " +
-          new Date().toLocaleTimeString();
-      }
-
-      await updatePrice();
-
-      let updating = false;
-
-      setInterval(async function () {
-
-        if (updating) return;
-
-        updating = true;
-
-        try {
-
-          await updatePrice();
-
-        } catch(error) {
-
-          price.textContent =
-            "Price unavailable";
-
-          status.textContent =
-            "Update error: " + error.message;
-
-        } finally {
-
-          updating = false;
-
-        }
-
-      },30000);
-
-    } catch(error) {
-
-      pairText.textContent = "Unavailable";
-
-      price.textContent = "Price unavailable";
-
-      status.textContent = error.message;
-
-      console.error(error);
-
-    }
-
-  })();
-  </script>
-
+<main class="wrap">
+
+<header>
+<h1>IndependentUSDT</h1>
+<div class="muted">TRON Nile Testnet · Wallet · Transfer · Swap</div>
+</header>
+
+<div class="notice">
+<b>Testnet only:</b> IndependentUSDT müstəqil test tokenidir,
+rəsmi Tether USDT deyil və USD dəyəri/geriödəniş zəmanəti yoxdur.
+Bu interfeys yalnız Nile testnet üçün nəzərdə tutulub.
+</div>
+
+<section class="panel">
+<h2>Cüzdan bağlantısı</h2>
+<button id="connect">TronLink cüzdanını qoş</button>
+<button id="disconnect" class="secondary hidden">Bağlantını kəs</button>
+<div class="small" style="margin-top:12px">Cüzdan ünvanı</div>
+<div id="address" class="addr">—</div>
+<div id="walletStatus" class="status">
+TronLink DApp brauzerində Nile testnet seçin.
+</div>
+</section>
+
+<section class="panel">
+<div class="row">
+<span>IndependentUSDT balansı</span>
+<b id="tokenBal" class="big">—</b>
+</div>
+<div class="row">
+<span>TRX balansı</span>
+<b id="trxBal">—</b>
+</div>
+<button id="refresh" class="secondary" disabled>
+Balansları yenilə
+</button>
+</section>
+
+<section class="panel">
+<h2>Qiymət və likvidlik</h2>
+<div class="row">
+<span>Pair nisbəti</span>
+<b id="price">—</b>
+</div>
+<div class="row">
+<span>Pair ünvanı</span>
+<a href="https://nile.tronscan.org/#/address/TS6HpL1ojVRcQvbufxboTNkRr4HNmfkoFC"
+target="_blank" rel="noopener noreferrer">Tronscan</a>
+</div>
+<div id="priceStatus" class="status">
+Pool rezervləri oxunacaq. Bu USD qiyməti deyil.
+</div>
+</section>
+
+<section class="panel">
+<h2>Qəbul et (Receive)</h2>
+<p class="muted">Aşağıdakı ünvanı göndərən şəxslə paylaşın.</p>
+<div id="receive" class="addr">Cüzdan qoşulmayıb</div>
+<button id="copy" class="secondary" disabled>
+Ünvanı kopyala
+</button>
+</section>
+
+<section class="panel">
+<h2>Göndər (Transfer)</h2>
+<label>Alıcının TRON ünvanı</label>
+<input id="to" placeholder="T...">
+
+<label>Məbləğ (IndependentUSDT)</label>
+<input id="amount" type="number"
+min="0.000001" step="0.000001" placeholder="10">
+
+<button id="send" disabled>IndependentUSDT göndər</button>
+<div id="sendStatus" class="status">
+Əvvəlcə cüzdanı qoşun.
+</div>
+</section>
+
+<section class="panel">
+<h2>Swap</h2>
+
+<div class="tabs">
+<button id="sell" class="active">Token sat</button>
+<button id="buy" class="secondary">Token al</button>
+</div>
+
+<div id="direction" class="small">
+IndependentUSDT → Nile test USDT
+</div>
+
+<label>Məbləğ</label>
+<input id="swapAmount" type="number"
+min="0.000001" step="0.000001" placeholder="10">
+
+<label>Slippage</label>
+<select id="slippage">
+<option value="0.5">0.5%</option>
+<option value="1" selected>1%</option>
+<option value="2">2%</option>
+<option value="3">3%</option>
+</select>
+
+<div class="row">
+<span>Təxmini çıxış</span>
+<b id="quote">—</b>
+</div>
+
+<button id="getQuote" class="secondary" disabled>
+Qiymət təklifi al
+</button>
+
+<button id="swap" disabled>Swap et</button>
+
+<div id="swapStatus" class="status">
+Router uyğunluğu təsdiqlənmədən swap göndərilməyəcək.
+</div>
+</section>
+
+<section class="panel">
+<h2>Kontrakt məlumatı</h2>
+
+<div class="row"><span>Token kontraktı</span></div>
+<div class="addr">TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9</div>
+
+<div class="row"><span>Nile test USDT</span></div>
+<div class="addr">TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf</div>
+
+<div class="row"><span>DEX router (PandaTool)</span></div>
+<div class="addr">TMn1qrmYUMSTXo9babrJLzepKZoPC7M6Sy</div>
+
+<p class="small">
+Router ünvanı arxivdəki PandaTool Nile ekranından götürülüb.
+Standart V2 ABI ilə işləməsi hələ canlı sınaqdan keçirilməyib.
+</p>
+</section>
+
+<footer class="small" style="text-align:center">
+Heç vaxt seed phrase/private key daxil etməyin.
+Əməliyyatları yalnız TronLink təsdiqləyir.
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tronweb@6.0.4/dist/TronWeb.js"></script>
+
+<script>
+'use strict';
+
+const TOKEN='TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9';
+const QUOTE='TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf';
+const PAIR='TS6HpL1ojVRcQvbufxboTNkRr4HNmfkoFC';
+const ROUTER='TMn1qrmYUMSTXo9babrJLzepKZoPC7M6Sy';
+
+const D=6;
+const S=1000000n;
+
+const tokenAbi=[
+{
+constant:true,
+inputs:[{name:'a',type:'address'}],
+name:'balanceOf',
+outputs:[{type:'uint256'}],
+type:'function'
+},
+{
+constant:true,
+inputs:[],
+name:'decimals',
+outputs:[{type:'uint8'}],
+type:'function'
+},
+{
+constant:false,
+inputs:[
+{name:'to',type:'address'},
+{name:'value',type:'uint256'}
+],
+name:'transfer',
+outputs:[{type:'bool'}],
+type:'function'
+},
+{
+constant:true,
+inputs:[
+{name:'o',type:'address'},
+{name:'s',type:'address'}
+],
+name:'allowance',
+outputs:[{type:'uint256'}],
+type:'function'
+},
+{
+constant:false,
+inputs:[
+{name:'s',type:'address'},
+{name:'v',type:'uint256'}
+],
+name:'approve',
+outputs:[{type:'bool'}],
+type:'function'
+}
+];
+
+const pairAbi=[
+{
+constant:true,
+inputs:[],
+name:'token0',
+outputs:[{type:'address'}],
+type:'function'
+},
+{
+constant:true,
+inputs:[],
+name:'token1',
+outputs:[{type:'address'}],
+type:'function'
+},
+{
+constant:true,
+inputs:[],
+name:'getReserves',
+outputs:[
+{name:'reserve0',type:'uint112'},
+{name:'reserve1',type:'uint112'},
+{name:'time',type:'uint32'}
+],
+type:'function'
+}
+];
+
+const routerAbi=[
+{
+constant:true,
+inputs:[
+{name:'amountIn',type:'uint256'},
+{name:'path',type:'address[]'}
+],
+name:'getAmountsOut',
+outputs:[{name:'amounts',type:'uint256[]'}],
+type:'function'
+},
+{
+constant:false,
+inputs:[
+{name:'amountIn',type:'uint256'},
+{name:'amountOutMin',type:'uint256'},
+{name:'path',type:'address[]'},
+{name:'to',type:'address'},
+{name:'deadline',type:'uint256'}
+],
+name:'swapExactTokensForTokens',
+outputs:[{name:'amounts',type:'uint256[]'}],
+type:'function'
+}
+];
+
+let tw,p,acct,coin,quoteCoin,pair,router;
+let dir='sell',last=null,busy=false;
+
+const $=x=>document.getElementById(x);
+
+const msg=(id,t,e=false)=>{
+$(id).textContent=t;
+$(id).classList.toggle('error',e);
+};
+
+const str=x=>x?.toString?.(10)??String(x);
+
+function fmt(x){
+let n=BigInt(str(x));
+let w=n/S;
+let f=(n%S).toString().padStart(6,'0').replace(/0+$/,'');
+return w+(f?'.'+f:'');
+}
+
+function parse(x){
+if(!/^\d+(\.\d{1,6})?$/.test(String(x).trim()))
+throw Error('Məbləğ maksimum 6 decimal olmalıdır.');
+
+let [a,b='']=String(x).split('.');
+let n=BigInt(a)*S+BigInt((b+'000000').slice(0,6));
+
+if(n<=0n)
+throw Error('Məbləğ sıfırdan böyük olmalıdır.');
+
+return n.toString();
+}
+
+function nile(){
+let h=[
+tw?.fullNode?.host,
+tw?.solidityNode?.host,
+tw?.eventServer?.host
+].join(' ').toLowerCase();
+
+return /nile/.test(h);
+}
+
+async function connect(){
+if(busy)return;
+busy=true;
+
+try{
+p=window.tronLink||window.tron;
+
+if(!p)
+throw Error('TronLink tapılmadı. TronLink DApp brauzerində açın.');
+
+if(p.request){
+try{
+await p.request({method:'tron_requestAccounts'});
+}catch(e){
+if(e.code===4001)throw e;
+}
+}
+
+tw=p.tronWeb||window.tronWeb;
+
+if(!tw?.ready)
+throw Error('TronLink hazır deyil və ya kilidlidir.');
+
+if(!nile())
+throw Error('TronLink şəbəkəsini TRON Nile Testnet edin.');
+
+acct=tw.defaultAddress?.base58;
+
+if(!acct||!tw.isAddress(acct))
+throw Error('Cüzdan ünvanı alınmadı.');
+
+coin=await tw.contract(tokenAbi,TOKEN);
+quoteCoin=await tw.contract(tokenAbi,QUOTE);
+pair=await tw.contract(pairAbi,PAIR);
+router=await tw.contract(routerAbi,ROUTER);
+
+if(Number(str(await coin.decimals().call()))!==6)
+throw Error('Token decimals uyğun deyil.');
+
+$('address').textContent=acct;
+$('receive').textContent=acct;
+
+$('connect').classList.add('hidden');
+$('disconnect').classList.remove('hidden');
+
+['refresh','copy','send','getQuote']
+.forEach(x=>$(x).disabled=false);
+
+$('swap').disabled=true;
+
+msg('walletStatus','Nile testnet cüzdanı qoşuldu.');
+
+await refresh();
+
+}catch(e){
+msg('walletStatus',e.message||'Qoşulma alınmadı.',true);
+}finally{
+busy=false;
+}
+}
+
+/* QİYMƏT */
+
+async function price(){
+try{
+const [a,b,r]=await Promise.all([
+pair.token0().call(),
+pair.token1().call(),
+pair.getReserves().call()
+]);
+
+const normalize=x=>
+tw.address.toHex(x).toLowerCase();
+
+const r0=BigInt(str(r.reserve0??r[0]));
+const r1=BigInt(str(r.reserve1??r[1]));
+
+const direct=
+normalize(a)===normalize(TOKEN)&&
+normalize(b)===normalize(QUOTE);
+
+const reverse=
+normalize(a)===normalize(QUOTE)&&
+normalize(b)===normalize(TOKEN);
+
+if(!direct&&!reverse)
+throw Error('Pair token ünvanları uyğun deyil.');
+
+const tokenReserve=direct?r0:r1;
+const quoteReserve=direct?r1:r0;
+
+if(tokenReserve<=0n||quoteReserve<=0n)
+throw Error('Pool rezervləri sıfırdır.');
+
+const [td,qd]=await Promise.all([
+coin.decimals().call(),
+quoteCoin.decimals().call()
+]);
+
+const tokenD=BigInt(str(td));
+const quoteD=BigInt(str(qd));
+
+if(tokenD<0n||tokenD>255n||quoteD<0n||quoteD>255n)
+throw Error('Token decimals məlumatı düzgün deyil.');
+
+const precision=10n**24n;
+
+const priceRaw=
+quoteReserve*(10n**tokenD)*precision/
+(tokenReserve*(10n**quoteD));
+
+const whole=priceRaw/precision;
+
+const fraction=(priceRaw%precision)
+.toString()
+.padStart(24,'0')
+.replace(/0+$/,'');
+
+const result=fraction
+?whole.toString()+'.'+fraction
+:whole.toString();
+
+$('price').textContent=
+(priceRaw===0n?'< 0.000000000000000000000001':result)
++' test USDT / token';
+
+msg(
+'priceStatus',
+'Qiymət pair rezervlərindən hesablandı. USD qiyməti deyil.'
+);
+
+}catch(e){
+$('price').textContent='—';
+msg('priceStatus',e.message,true);
+}
+}
+
+/* BALANS */
+
+async function refresh(){
+if(!acct)return;
+
+try{
+let [b,x]=await Promise.all([
+coin.balanceOf(acct).call(),
+tw.trx.getBalance(acct)
+]);
+
+$('tokenBal').textContent=
+Number(fmt(b)).toLocaleString()+' USDT';
+
+$('trxBal').textContent=fmt(x)+' TRX';
+
+await price();
+
+}catch(e){
+msg('walletStatus','Balans oxunmadı: '+e.message,true);
+}
+}
+
+/* TRANSFER */
+
+async function send(){
+if(busy)return;
+
+busy=true;
+$('send').disabled=true;
+
+try{
+let to=$('to').value.trim();
+
+if(!tw.isAddress(to))
+throw Error('Alıcı ünvanı düzgün deyil.');
+
+if(to===acct)
+throw Error('Öz ünvanınıza göndərməyin.');
+
+let n=parse($('amount').value);
+
+let bal=BigInt(
+str(await coin.balanceOf(acct).call())
+);
+
+if(BigInt(n)>bal)
+throw Error('Token balansı kifayət deyil.');
+
+if(!confirm(
+'NILE test token göndərişi: '+
+fmt(n)+' IndependentUSDT → '+to+'. Davam?'
+))return;
+
+let tx=await coin.transfer(to,n).send({
+feeLimit:100000000,
+shouldPollResponse:true
+});
+
+msg(
+'sendStatus',
+'Transfer göndərildi. TxID: '+
+(tx.txid||tx.transaction?.txID||str(tx))
+);
+
+await refresh();
+
+}catch(e){
+msg('sendStatus',e.message,true);
+}finally{
+busy=false;
+$('send').disabled=!acct;
+}
+}
+
+/* ==============================
+   SWAP — TƏSDİQLƏMƏ İLƏ
+================================ */
+
+function setDir(d){
+if(busy)return;
+
+dir=d;
+last=null;
+
+$('sell').classList.toggle('active',d==='sell');
+$('buy').classList.toggle('active',d==='buy');
+
+$('direction').textContent=d==='sell'
+?'IndependentUSDT → Nile test USDT'
+:'Nile test USDT → IndependentUSDT';
+
+$('quote').textContent='—';
+$('swap').disabled=true;
+}
+
+async function getQuote(){
+if(busy||!acct)return;
+
+last=null;
+$('swap').disabled=true;
+
+try{
+if(!nile())
+throw Error('Nile şəbəkəsi dəyişib.');
+
+let n=parse($('swapAmount').value);
+
+const qd=Number(str(await quoteCoin.decimals().call()));
+
+if(qd!==6)
+throw Error('Test USDT decimals 6 deyil.');
+
+let path=dir==='sell'
+?[TOKEN,QUOTE]
+:[QUOTE,TOKEN];
+
+let a=await router.getAmountsOut(n,path).call();
+
+let out=str(a[1]??a[a.length-1]);
+
+if(BigInt(out)<=0n)
+throw Error('Swap çıxışı sıfırdır.');
+
+last={n,out,path,direction:dir};
+
+$('quote').textContent=
+fmt(out)+(dir==='sell'
+?' test USDT'
+:' IndependentUSDT');
+
+$('swap').disabled=false;
+
+msg(
+'swapStatus',
+'Qiymət təklifi hazırdır. Swap et düyməsi ilə təsdiqləyin.'
+);
+
+}catch(e){
+last=null;
+$('quote').textContent='—';
+$('swap').disabled=true;
+msg('swapStatus','Qiymət təklifi alınmadı: '+e.message,true);
+}
+}
+
+async function doSwap(){
+if(busy||!last||!acct)return;
+
+busy=true;
+$('swap').disabled=true;
+$('getQuote').disabled=true;
+
+try{
+if(!nile())
+throw Error('Nile şəbəkəsi dəyişib.');
+
+if(tw.defaultAddress?.base58!==acct)
+throw Error('Cüzdan ünvanı dəyişib. Yenidən qoşulun.');
+
+if(last.direction!==dir||
+parse($('swapAmount').value)!==last.n)
+throw Error('Məbləğ dəyişib. Yeni qiymət təklifi alın.');
+
+let input=dir==='sell'?coin:quoteCoin;
+
+let balance=BigInt(
+str(await input.balanceOf(acct).call())
+);
+
+if(balance<BigInt(last.n))
+throw Error('Swap üçün token balansı kifayət deyil.');
+
+let slip=BigInt(
+Math.round(Number($('slippage').value)*100)
+);
+
+let min=BigInt(last.out)*(10000n-slip)/10000n;
+
+if(min<=0n)
+throw Error('Minimum çıxış sıfırdır.');
+
+if(!confirm(
+'SWAP TƏSDİQİ\n\n'+
+$('direction').textContent+
+'\nDaxil: '+fmt(last.n)+
+'\nTəxmini çıxış: '+fmt(last.out)+
+'\nMinimum çıxış: '+fmt(min)+
+'\nSlippage: '+$('slippage').value+'%'+
+'\nRouter: '+ROUTER+
+'\nŞəbəkə: Nile Testnet'+
+'\n\nDavam edilsin?'
+)){
+return;
+}
+
+let allow=BigInt(
+str(await input.allowance(acct,ROUTER).call())
+);
+
+if(allow<BigInt(last.n)){
+msg(
+'swapStatus',
+'1/2: Token icazəsini TronLink-də təsdiqləyin.'
+);
+
+await input.approve(ROUTER,last.n).send({
+feeLimit:100000000,
+shouldPollResponse:true
+});
+
+allow=BigInt(
+str(await input.allowance(acct,ROUTER).call())
+);
+
+if(allow<BigInt(last.n))
+throw Error('Approve hələ təsdiqlənməyib.');
+}
+
+if(!nile()||tw.defaultAddress?.base58!==acct)
+throw Error('Şəbəkə və ya cüzdan dəyişib.');
+
+msg(
+'swapStatus',
+'2/2: Swap əməliyyatını TronLink-də təsdiqləyin.'
+);
+
+let tx=await router.swapExactTokensForTokens(
+last.n,
+min.toString(),
+last.path,
+acct,
+Math.floor(Date.now()/1000)+600
+).send({
+feeLimit:150000000,
+shouldPollResponse:true
+});
+
+msg(
+'swapStatus',
+'Swap göndərildi. TxID: '+
+(tx.txid||tx.transaction?.txID||str(tx))
+);
+
+last=null;
+$('quote').textContent='—';
+
+await refresh();
+
+}catch(e){
+last=null;
+$('quote').textContent='—';
+msg('swapStatus','Swap alınmadı: '+e.message,true);
+}finally{
+busy=false;
+$('getQuote').disabled=!acct;
+$('swap').disabled=!acct||!last;
+}
+}
+
+/* BUTTONS */
+
+$('connect').onclick=connect;
+
+$('disconnect').onclick=()=>location.reload();
+
+$('refresh').onclick=refresh;
+
+$('send').onclick=send;
+
+$('sell').onclick=()=>setDir('sell');
+
+$('buy').onclick=()=>setDir('buy');
+
+$('getQuote').onclick=getQuote;
+
+$('swap').onclick=doSwap;
+
+$('swapAmount').oninput=()=>{
+last=null;
+$('quote').textContent='—';
+$('swap').disabled=true;
+};
+
+$('copy').onclick=async()=>{
+try{
+await navigator.clipboard.writeText(acct);
+msg('walletStatus','Ünvan kopyalandı.');
+}catch(e){
+msg('walletStatus','Kopyalama alınmadı.',true);
+}
+};
+
+setDir('sell');
+
+</script>
 </body>
 </html>
