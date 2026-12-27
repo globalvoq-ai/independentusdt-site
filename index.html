@@ -64,5 +64,139 @@
     </section>
   </main>
   <footer>IndependentUSDT is an independent project and is not affiliated with Tether.</footer>
+
+<section class="card" id="independent-price">
+  <h2>IndependentUSDT Market Price</h2>
+  <p>Network: TRON Nile Testnet</p>
+  <p>Pool: <span id="pool-address">Searching...</span></p>
+  <h3 id="pool-price">Loading price...</h3>
+  <p id="pool-status">Connecting to Nile...</p>
+  <small>Indicative DEX pool ratio. Not a USD redemption price.</small>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/tronweb@5.3.2/dist/TronWeb.js"></script>
+<script>
+(async function () {
+  const TOKEN = "TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9";
+  const USDT = "TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf";
+  const FACTORY = "THomLGMLhAjMecQf9FQjbZ8a1RtwSZLrGE";
+
+  const factoryABI = [{
+    constant: true,
+    inputs: [
+      { name: "tokenA", type: "address" },
+      { name: "tokenB", type: "address" }
+    ],
+    name: "getPair",
+    outputs: [{ name: "pair", type: "address" }],
+    stateMutability: "view",
+    type: "function"
+  }];
+
+  const pairABI = [
+    {
+      constant: true,
+      inputs: [],
+      name: "getReserves",
+      outputs: [
+        { name: "reserve0", type: "uint112" },
+        { name: "reserve1", type: "uint112" },
+        { name: "blockTimestampLast", type: "uint32" }
+      ],
+      stateMutability: "view",
+      type: "function"
+    },
+    {
+      constant: true,
+      inputs: [],
+      name: "token0",
+      outputs: [{ name: "", type: "address" }],
+      stateMutability: "view",
+      type: "function"
+    }
+  ];
+
+  const status = document.getElementById("pool-status");
+  const price = document.getElementById("pool-price");
+  const pairText = document.getElementById("pool-address");
+
+  try {
+    const tronWeb = new TronWeb({
+      fullHost: "https://nile.trongrid.io"
+    });
+
+    const factory = await tronWeb.contract(
+      factoryABI, FACTORY
+    );
+
+    const rawPair = await factory.getPair(TOKEN, USDT).call();
+
+    const pairAddress = typeof rawPair === "string" &&
+      rawPair.startsWith("0x")
+      ? tronWeb.address.fromHex(rawPair)
+      : rawPair;
+
+    if (!pairAddress ||
+        pairAddress === "410000000000000000000000000000000000000000" ||
+        pairAddress === "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb") {
+      throw new Error("Pair not found for this token pair.");
+    }
+
+    pairText.textContent = pairAddress;
+
+    const pair = await tronWeb.contract(
+      pairABI, pairAddress
+    );
+
+    async function updatePrice() {
+      const [reserves, token0Raw] = await Promise.all([
+        pair.getReserves().call(),
+        pair.token0().call()
+      ]);
+
+      const token0 = typeof token0Raw === "string" &&
+        token0Raw.startsWith("41")
+        ? tronWeb.address.fromHex(token0Raw)
+        : token0Raw;
+
+      const r0 = BigInt(reserves.reserve0.toString());
+      const r1 = BigInt(reserves.reserve1.toString());
+
+      if (r0 === 0n || r1 === 0n) {
+        throw new Error("Pool has no reserves.");
+      }
+
+      const tokenIs0 =
+        token0.toLowerCase() === TOKEN.toLowerCase();
+
+      const tokenReserve = tokenIs0 ? r0 : r1;
+      const usdtReserve = tokenIs0 ? r1 : r0;
+
+      const ratio = Number(usdtReserve) /
+                    Number(tokenReserve);
+
+      price.textContent =
+        "1 IndependentUSDT = " +
+        ratio.toFixed(8) + " test USDT";
+
+      status.textContent =
+        "Pool data updated: " +
+        new Date().toLocaleTimeString();
+    }
+
+    await updatePrice();
+    setInterval(() => {
+      updatePrice().catch(error => {
+        status.textContent = "Update error: " + error.message;
+      });
+    }, 30000);
+
+  } catch (error) {
+    pairText.textContent = "Unavailable";
+    price.textContent = "Price unavailable";
+    status.textContent = error.message;
+  }
+})();
+</script>
 </body>
 </html>
