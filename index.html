@@ -5,200 +5,594 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="IndependentUSDT project information and testnet disclosure.">
   <title>IndependentUSDT — Project Information</title>
+
   <style>
-    :root { color-scheme: light; --ink:#172033; --muted:#657087; --line:#e5e9f0; --accent:#176b55; --pale:#eef7f3; }
-    * { box-sizing: border-box; }
-    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); background:#f6f8fb; }
-    header { background:#10251f; color:white; padding:46px 20px 40px; }
-    .wrap { width:min(920px, calc(100% - 32px)); margin:auto; }
-    .eyebrow { color:#b9dfd1; font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:10px 0 8px; font-size:clamp(2rem,6vw,3.2rem); line-height:1.1; }
-    header p { max-width:650px; margin:0; color:#d6e4de; }
-    main { padding:28px 0 48px; }
-    .notice { background:#fff8e8; border:1px solid #f0d9a6; border-radius:14px; padding:16px 18px; margin-bottom:20px; }
-    .notice strong { display:block; margin-bottom:4px; }
-    .card { background:white; border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 5px 20px rgba(20,35,60,.04); }
-    h2 { font-size:1.2rem; margin:0 0 12px; }
-    dl { display:grid; grid-template-columns: minmax(125px, .7fr) 1.5fr; gap:10px 18px; margin:0; }
-    dt { color:var(--muted); }
-    dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
-    .tag { display:inline-block; background:var(--pale); color:var(--accent); padding:4px 10px; border-radius:999px; font-size:.85rem; font-weight:700; }
-    footer { color:var(--muted); text-align:center; padding:22px 16px 34px; font-size:.9rem; }
-    a { color:var(--accent); }
-    @media (max-width:560px) { dl { grid-template-columns:1fr; gap:2px; } dd { margin-bottom:10px; } }
+    :root {
+      color-scheme: light;
+      --ink:#172033;
+      --muted:#657087;
+      --line:#e5e9f0;
+      --accent:#176b55;
+      --pale:#eef7f3;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:#f6f8fb;
+    }
+
+    header {
+      background:#10251f;
+      color:white;
+      padding:46px 20px 40px;
+    }
+
+    .wrap {
+      width:min(920px, calc(100% - 32px));
+      margin:auto;
+    }
+
+    .eyebrow {
+      color:#b9dfd1;
+      font-size:.82rem;
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    h1 {
+      margin:10px 0 8px;
+      font-size:clamp(2rem,6vw,3.2rem);
+      line-height:1.1;
+    }
+
+    header p {
+      max-width:650px;
+      margin:0;
+      color:#d6e4de;
+    }
+
+    main {
+      padding:28px 0 48px;
+    }
+
+    .notice {
+      background:#fff8e8;
+      border:1px solid #f0d9a6;
+      border-radius:14px;
+      padding:16px 18px;
+      margin-bottom:20px;
+    }
+
+    .notice strong {
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .card {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:22px;
+      margin:16px 0;
+      box-shadow:0 5px 20px rgba(20,35,60,.04);
+    }
+
+    h2 {
+      font-size:1.2rem;
+      margin:0 0 12px;
+    }
+
+    dl {
+      display:grid;
+      grid-template-columns:minmax(125px,.7fr) 1.5fr;
+      gap:10px 18px;
+      margin:0;
+    }
+
+    dt {
+      color:var(--muted);
+    }
+
+    dd {
+      margin:0;
+      font-weight:600;
+      overflow-wrap:anywhere;
+    }
+
+    .tag {
+      display:inline-block;
+      background:var(--pale);
+      color:var(--accent);
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:.85rem;
+      font-weight:700;
+    }
+
+    footer {
+      color:var(--muted);
+      text-align:center;
+      padding:22px 16px 34px;
+      font-size:.9rem;
+    }
+
+    a {
+      color:var(--accent);
+    }
+
+    #pool-price {
+      color:var(--accent);
+      overflow-wrap:anywhere;
+    }
+
+    #pool-address {
+      overflow-wrap:anywhere;
+    }
+
+    #pool-status {
+      color:var(--muted);
+      overflow-wrap:anywhere;
+    }
+
+    @media (max-width:560px) {
+      dl {
+        grid-template-columns:1fr;
+        gap:2px;
+      }
+
+      dd {
+        margin-bottom:10px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <div class="wrap">
       <div class="eyebrow">Project information</div>
+
       <h1>IndependentUSDT</h1>
-      <p>Information about an independently issued token project on the TRON Nile test network.</p>
+
+      <p>
+        Information about an independently issued token
+        project on the TRON Nile test network.
+      </p>
     </div>
   </header>
+
   <main class="wrap">
+
     <section class="notice" aria-label="Important disclosure">
       <strong>Important disclosure</strong>
-      IndependentUSDT is an independent test/demo token. It is not issued, endorsed, guaranteed, or affiliated with Tether or the official USDT token. It is not a bank deposit, does not represent a claim on reserves, and has no promised redemption or monetary value.
+
+      IndependentUSDT is an independent test/demo token.
+      It is not issued, endorsed, guaranteed, or affiliated
+      with Tether or the official USDT token.
+
+      It is not a bank deposit, does not represent a claim
+      on reserves, and has no promised redemption or
+      monetary value.
     </section>
+
     <section class="card">
       <h2>Token details</h2>
+
       <dl>
-        <dt>Project name</dt><dd>IndependentUSDT</dd>
-        <dt>Network</dt><dd>TRON Nile Testnet</dd>
-        <dt>Token standard</dt><dd>TRC-20 (if confirmed by the deployed contract)</dd>
-        <dt>Token symbol</dt><dd>USDT (test token; independent)</dd>
-        <dt>Decimals</dt><dd>6</dd>
-        <dt>Total supply</dt><dd>10,000,000,000 (as entered in the project form; verify against the deployed contract)</dd>
-        <dt>Contract address</dt><dd>Not published here — add only after verifying the deployed contract address.</dd>
+        <dt>Project name</dt>
+        <dd>IndependentUSDT</dd>
+
+        <dt>Network</dt>
+        <dd>TRON Nile Testnet</dd>
+
+        <dt>Token standard</dt>
+        <dd>TRC-20</dd>
+
+        <dt>Token symbol</dt>
+        <dd>USDT (test token; independent)</dd>
+
+        <dt>Decimals</dt>
+        <dd>6</dd>
+
+        <dt>Total supply</dt>
+        <dd>10,000,000,000</dd>
+
+        <dt>Contract address</dt>
+        <dd>TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9</dd>
       </dl>
     </section>
+
     <section class="card">
       <h2>Purpose</h2>
-      <p>IndependentUSDT is presented for development, testing, and demonstration on the TRON Nile test network. Users should verify the network and contract address before interacting with any token bearing a similar name or symbol.</p>
+
+      <p>
+        IndependentUSDT is presented for development,
+        testing, and demonstration on the TRON Nile
+        test network.
+
+        Users should verify the network and contract
+        address before interacting with any token
+        bearing a similar name or symbol.
+      </p>
     </section>
+
     <section class="card">
       <h2>Contact</h2>
-      <p>Project contact: to be added after the official project email is confirmed.</p>
-      <p>Official project links will be published here only after they are created and verified.</p>
+
+      <p>
+        Project contact: to be added after the official
+        project email is confirmed.
+      </p>
+
+      <p>
+        Official project links will be published here
+        only after they are created and verified.
+      </p>
     </section>
+
+    <section class="card" id="independent-price">
+
+      <h2>IndependentUSDT Market Price</h2>
+
+      <p>Network: TRON Nile Testnet</p>
+
+      <p>
+        Pool:
+        <span id="pool-address">Searching...</span>
+      </p>
+
+      <h3 id="pool-price">Loading price...</h3>
+
+      <p id="pool-status">Connecting to Nile...</p>
+
+      <small>
+        Indicative DEX pool ratio.
+        Not a USD redemption price.
+      </small>
+
+    </section>
+
   </main>
-  <footer>IndependentUSDT is an independent project and is not affiliated with Tether.</footer>
 
-<section class="card" id="independent-price">
-  <h2>IndependentUSDT Market Price</h2>
-  <p>Network: TRON Nile Testnet</p>
-  <p>Pool: <span id="pool-address">Searching...</span></p>
-  <h3 id="pool-price">Loading price...</h3>
-  <p id="pool-status">Connecting to Nile...</p>
-  <small>Indicative DEX pool ratio. Not a USD redemption price.</small>
-</section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/buffer/6.0.3/buffer.min.js"></script>
-<script>window.Buffer = window.buffer.Buffer;</script>
+  <footer>
+    IndependentUSDT is an independent project
+    and is not affiliated with Tether.
+  </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/tronweb@6.5.0/dist/TronWeb.js"></script>
-<script>
-(async function () {
-  const TOKEN = "TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9";
-  const USDT = "TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf";
-  const FACTORY = "THomLGMLhAjMecQf9FQjbZ8a1RtwSZLrGE";
+  <script src="https://cdn.jsdelivr.net/npm/tronweb@6.5.0/dist/TronWeb.js"></script>
 
-  const factoryABI = [{
-    constant: true,
-    inputs: [
-      { name: "tokenA", type: "address" },
-      { name: "tokenB", type: "address" }
-    ],
-    name: "getPair",
-    outputs: [{ name: "pair", type: "address" }],
-    stateMutability: "view",
-    type: "function"
-  }];
+  <script>
+  (async function () {
 
-  const pairABI = [
-    {
-      constant: true,
-      inputs: [],
-      name: "getReserves",
-      outputs: [
-        { name: "reserve0", type: "uint112" },
-        { name: "reserve1", type: "uint112" },
-        { name: "blockTimestampLast", type: "uint32" }
+    const TOKEN =
+      "TJLbJyeo999CKHMnd1WLGbFHJcjKyUejR9";
+
+    const USDT =
+      "TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf";
+
+    const FACTORY =
+      "THomLGMLhAjMecQf9FQjbZ8a1RtwsZLrGE";
+
+    const status =
+      document.getElementById("pool-status");
+
+    const price =
+      document.getElementById("pool-price");
+
+    const pairText =
+      document.getElementById("pool-address");
+
+    const factoryABI = [{
+      type:"function",
+      name:"getPair",
+      stateMutability:"view",
+      inputs:[
+        {name:"tokenA",type:"address"},
+        {name:"tokenB",type:"address"}
       ],
-      stateMutability: "view",
-      type: "function"
-    },
-    {
-      constant: true,
-      inputs: [],
-      name: "token0",
-      outputs: [{ name: "", type: "address" }],
-      stateMutability: "view",
-      type: "function"
-    }
-  ];
+      outputs:[
+        {name:"pair",type:"address"}
+      ]
+    }];
 
-  const status = document.getElementById("pool-status");
-  const price = document.getElementById("pool-price");
-  const pairText = document.getElementById("pool-address");
+    const pairABI = [
+      {
+        type:"function",
+        name:"getReserves",
+        stateMutability:"view",
+        inputs:[],
+        outputs:[
+          {name:"reserve0",type:"uint112"},
+          {name:"reserve1",type:"uint112"},
+          {name:"timestamp",type:"uint32"}
+        ]
+      },
+      {
+        type:"function",
+        name:"token0",
+        stateMutability:"view",
+        inputs:[],
+        outputs:[
+          {name:"",type:"address"}
+        ]
+      },
+      {
+        type:"function",
+        name:"token1",
+        stateMutability:"view",
+        inputs:[],
+        outputs:[
+          {name:"",type:"address"}
+        ]
+      }
+    ];
 
-  try {
-    const tronWeb = new TronWeb({
-      fullHost: "https://nile.trongrid.io"
-    });
+    const tokenABI = [{
+      type:"function",
+      name:"decimals",
+      stateMutability:"view",
+      inputs:[],
+      outputs:[
+        {name:"",type:"uint8"}
+      ]
+    }];
 
-    const factory = await tronWeb.contract(
-      factoryABI, FACTORY
-    );
+    try {
 
-    const rawPair = await factory.getPair(TOKEN, USDT).call();
+      const TronWebClass =
+        window.TronWeb?.TronWeb ||
+        window.TronWeb?.default ||
+        window.TronWeb;
 
-    const pairAddress = typeof rawPair === "string" &&
-      rawPair.startsWith("0x")
-      ? tronWeb.address.fromHex(rawPair)
-      : rawPair;
-
-    if (!pairAddress ||
-        pairAddress === "410000000000000000000000000000000000000000" ||
-        pairAddress === "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb") {
-      throw new Error("Pair not found for this token pair.");
-    }
-
-    pairText.textContent = pairAddress;
-
-    const pair = await tronWeb.contract(
-      pairABI, pairAddress
-    );
-
-    async function updatePrice() {
-      const [reserves, token0Raw] = await Promise.all([
-        pair.getReserves().call(),
-        pair.token0().call()
-      ]);
-
-      const token0 = typeof token0Raw === "string" &&
-        token0Raw.startsWith("41")
-        ? tronWeb.address.fromHex(token0Raw)
-        : token0Raw;
-
-      const r0 = BigInt(reserves.reserve0.toString());
-      const r1 = BigInt(reserves.reserve1.toString());
-
-      if (r0 === 0n || r1 === 0n) {
-        throw new Error("Pool has no reserves.");
+      if (typeof TronWebClass !== "function") {
+        throw new Error(
+          "TronWeb library failed to load."
+        );
       }
 
-      const tokenIs0 =
-        token0.toLowerCase() === TOKEN.toLowerCase();
+      const tronWeb = new TronWebClass({
+        fullHost:"https://nile.trongrid.io"
+      });
 
-      const tokenReserve = tokenIs0 ? r0 : r1;
-      const usdtReserve = tokenIs0 ? r1 : r0;
+      function normalize(value) {
 
-      const ratio = Number(usdtReserve) /
-                    Number(tokenReserve);
+        if (typeof value !== "string" || !value) {
+          throw new Error("Invalid address.");
+        }
 
-      price.textContent =
-        "1 IndependentUSDT = " +
-        ratio.toFixed(8) + " test USDT";
+        if (value.startsWith("T")) {
+          if (!tronWeb.isAddress(value)) {
+            throw new Error("Invalid TRON address.");
+          }
+          return value;
+        }
+
+        let hex = value.replace(/^0x/i,"");
+
+        if (hex.length === 40) {
+          hex = "41" + hex;
+        }
+
+        return tronWeb.address.fromHex(hex);
+      }
+
+      if (
+        !tronWeb.isAddress(TOKEN) ||
+        !tronWeb.isAddress(USDT) ||
+        !tronWeb.isAddress(FACTORY)
+      ) {
+        throw new Error(
+          "Invalid configured contract address."
+        );
+      }
 
       status.textContent =
-        "Pool data updated: " +
-        new Date().toLocaleTimeString();
+        "Searching for the V2 pair...";
+
+      const factory = await tronWeb.contract(
+        factoryABI,
+        FACTORY
+      );
+
+      const raw = await factory
+        .getPair(TOKEN, USDT)
+        .call();
+
+      if (
+        typeof raw === "string" &&
+        /^(0x)?(41)?0{40}$/i.test(raw)
+      ) {
+
+        pairText.textContent = "Not found";
+
+        price.textContent = "No pool";
+
+        status.textContent =
+          "No V2 pair found for these token addresses.";
+
+        return;
+      }
+
+      const pairAddress = normalize(raw);
+
+      if (!tronWeb.isAddress(pairAddress)) {
+        throw new Error(
+          "Invalid Pair address."
+        );
+      }
+
+      pairText.textContent = pairAddress;
+
+      const pair = await tronWeb.contract(
+        pairABI,
+        pairAddress
+      );
+
+      const [a,b] = await Promise.all([
+        pair.token0().call(),
+        pair.token1().call()
+      ]);
+
+      const token0 = normalize(a);
+      const token1 = normalize(b);
+
+      const validPair =
+        (
+          token0 === TOKEN &&
+          token1 === USDT
+        ) ||
+        (
+          token0 === USDT &&
+          token1 === TOKEN
+        );
+
+      if (!validPair) {
+        throw new Error(
+          "Pair token addresses do not match."
+        );
+      }
+
+      const [contract0,contract1] =
+        await Promise.all([
+          tronWeb.contract(tokenABI,token0),
+          tronWeb.contract(tokenABI,token1)
+        ]);
+
+      const [d0,d1] = await Promise.all([
+        contract0.decimals().call(),
+        contract1.decimals().call()
+      ]);
+
+      const decimals0 = Number(d0.toString());
+      const decimals1 = Number(d1.toString());
+
+      if (
+        !Number.isInteger(decimals0) ||
+        !Number.isInteger(decimals1) ||
+        decimals0 < 0 ||
+        decimals1 < 0 ||
+        decimals0 > 255 ||
+        decimals1 > 255
+      ) {
+        throw new Error(
+          "Invalid token decimals."
+        );
+      }
+
+      async function updatePrice() {
+
+        const reserves =
+          await pair.getReserves().call();
+
+        const reserve0 =
+          reserves.reserve0 ?? reserves[0];
+
+        const reserve1 =
+          reserves.reserve1 ?? reserves[1];
+
+        if (
+          reserve0 == null ||
+          reserve1 == null
+        ) {
+          throw new Error(
+            "Invalid pool reserves."
+          );
+        }
+
+        const r0 =
+          Number(reserve0.toString()) /
+          Math.pow(10,decimals0);
+
+        const r1 =
+          Number(reserve1.toString()) /
+          Math.pow(10,decimals1);
+
+        if (r0 <= 0 || r1 <= 0) {
+
+          price.textContent = "No liquidity";
+
+          status.textContent =
+            "Pool reserves are empty.";
+
+          return;
+        }
+
+        const ratio =
+          token0 === TOKEN
+          ? r1 / r0
+          : r0 / r1;
+
+        if (
+          !Number.isFinite(ratio) ||
+          ratio <= 0
+        ) {
+          throw new Error(
+            "Invalid pool ratio."
+          );
+        }
+
+        price.textContent =
+          "1 IndependentUSDT = " +
+          ratio.toFixed(8) +
+          " test USDT";
+
+        status.textContent =
+          "Updated: " +
+          new Date().toLocaleTimeString();
+      }
+
+      await updatePrice();
+
+      let updating = false;
+
+      setInterval(async function () {
+
+        if (updating) return;
+
+        updating = true;
+
+        try {
+
+          await updatePrice();
+
+        } catch(error) {
+
+          price.textContent =
+            "Price unavailable";
+
+          status.textContent =
+            "Update error: " + error.message;
+
+        } finally {
+
+          updating = false;
+
+        }
+
+      },30000);
+
+    } catch(error) {
+
+      pairText.textContent = "Unavailable";
+
+      price.textContent = "Price unavailable";
+
+      status.textContent = error.message;
+
+      console.error(error);
+
     }
 
-    await updatePrice();
-    setInterval(() => {
-      updatePrice().catch(error => {
-        status.textContent = "Update error: " + error.message;
-      });
-    }, 30000);
+  })();
+  </script>
 
-  } catch (error) {
-    pairText.textContent = "Unavailable";
-    price.textContent = "Price unavailable";
-    status.textContent = error.message;
-  }
-})();
-</script>
 </body>
 </html>
