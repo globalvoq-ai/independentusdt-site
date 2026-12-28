@@ -25,13 +25,15 @@ button.secondary{background:#304a63;color:white}button:disabled{opacity:.45}
 .status{padding:11px;background:#0b1a29;border:1px solid #29445d;border-radius:10px;margin-top:10px;overflow-wrap:anywhere;color:#bdebdc;font-size:13px}
 .error{color:#ff8585!important}.hidden{display:none!important}
 .tabs{display:flex;gap:8px}.tabs button{flex:1}.active{outline:2px solid #8fe0c2}
+.chart{width:100%;height:210px;display:block;background:#0b1a29;border:1px solid #29445d;border-radius:12px;margin-top:12px}
+.metric{font-size:22px;font-weight:800;overflow-wrap:anywhere}
 a{color:#8cc9ff}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header><h1>IndependentUSDT</h1><div class="muted">TRON Nile Testnet · Wallet · Transfer · Swap</div></header>
-<div class="notice"><b>Yalnız testnet:</b> IndependentUSDT müstəqil test tokenidir, rəsmi Tether USDT deyil. USD göstəricisi pool nisbətinə və 1 Nile test USDT = 1 USD fərziyyəsinə əsaslanan nəzəri hesablamadır. Bu, real bazar qiyməti, likvid satış dəyəri və ya geriödəniş zəmanəti deyil.</div>
+<div class="notice"><b>Yalnız testnet:</b> IndependentUSDT müstəqil test tokenidir, rəsmi Tether USDT deyil. Dollar göstəricisi pool nisbətinə və 1 Nile test USDT = 1 USD fərziyyəsinə əsaslanan təxmini hesablamadır; real bazar qiyməti və geriödəniş zəmanəti deyil.</div>
 
 <section class="panel">
 <h2>Cüzdan bağlantısı</h2>
@@ -46,8 +48,12 @@ a{color:#8cc9ff}
 <h2>Aktivlər</h2>
 <div class="small">IndependentUSDT balansı</div>
 <div id="tokenBal" class="value">—</div>
-<div class="row"><span>1 IndependentUSDT üçün təxmini USD qiyməti</span><b id="unitPrice">—</b></div>
-<div class="row"><span>Token balansının təxmini USD dəyəri</span><b id="totalValue" class="big">—</b></div>
+<div class="row"><span>1 tokenin təxmini qiyməti</span><b id="unitPrice">—</b></div>
+<div class="row"><span>Test Market Cap (10 milyard token)</span><b id="marketCap" class="metric">—</b></div>
+<div class="row"><span>Ümumi təxmini cüzdan dəyəri</span><b id="totalValue" class="big">—</b></div>
+<div class="small" style="margin-top:12px">Qiymət qrafiki — bu cihazda yeniləmələr zamanı qeydə alınan göstəricilər</div>
+<canvas id="priceChart" class="chart" width="640" height="210" aria-label="Test token qiymət qrafiki"></canvas>
+<div id="chartStatus" class="small">Qrafik üçün ilk qiymət oxunuşu gözlənilir.</div>
 <div class="row"><span>TRX balansı</span><b id="trxBal">—</b></div>
 <button id="refresh" class="secondary" disabled>Balans və qiyməti yenilə</button>
 <div id="priceStatus" class="status">Cüzdan qoşulduqdan sonra pool rezervləri oxunacaq.</div>
@@ -100,6 +106,8 @@ const QUOTE='TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf';
 const PAIR='TS6HpL1ojVRcQvbufxboTNkRr4HNmfkoFC';
 const ROUTER='TMn1qrmYUMSTXo9babrJLzepKZoPC7M6Sy';
 const SCALE=1000000n, USD_SCALE=100000000n;
+const TOTAL_SUPPLY=10000000000n;
+const HISTORY_KEY='independentusdt_nile_price_history_v1';
 
 const tokenAbi=[
  {constant:true,inputs:[{name:'account',type:'address'}],name:'balanceOf',outputs:[{type:'uint256'}],type:'function'},
@@ -124,6 +132,9 @@ const show=(id,text,error=false)=>{$(id).textContent=text;$(id).classList.toggle
 const big=x=>BigInt(x?.toString?.(10)??String(x));
 function units(raw,dec=6){const n=big(raw),base=10n**BigInt(dec),w=n/base,f=(n%base).toString().padStart(dec,'0').replace(/0+$/,'');return w.toString()+(f?'.'+f:'');}
 function usd(scaled){const whole=scaled/USD_SCALE,cents=(scaled%USD_SCALE)*100n/USD_SCALE;return '$'+whole.toLocaleString('en-US')+'.'+cents.toString().padStart(2,'0');}
+function loadHistory(){try{const a=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(a)?a.filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.p)):[]}catch(_){return []}}
+function savePricePoint(){if(priceScaled===null)return;const h=loadHistory(),p=Number(priceScaled)/Number(USD_SCALE),now=Date.now();if(!Number.isFinite(p)||p<=0)return;if(!h.length||now-h[h.length-1].t>60000)h.push({t:now,p});else h[h.length-1]={t:now,p};while(h.length>120)h.shift();try{localStorage.setItem(HISTORY_KEY,JSON.stringify(h))}catch(_){}drawChart(h)}
+function drawChart(history=loadHistory()){const c=$('priceChart');if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#29445d';ctx.lineWidth=1;for(let i=1;i<4;i++){const y=i*h/4;ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-12,y);ctx.stroke()}if(history.length<2){ctx.fillStyle='#a8bacb';ctx.font='16px system-ui';ctx.fillText(history.length?'Qrafik üçün əlavə qiymət qeydi gözlənilir':'Qiymət qeydi yoxdur',35,h/2);$('chartStatus').textContent='Qiymət yeniləndikcə qrafik bu cihazda tarixçə toplayacaq.';return}const vals=history.map(x=>x.p),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(max*.01,1e-12);ctx.strokeStyle='#18c99a';ctx.lineWidth=3;ctx.beginPath();history.forEach((v,i)=>{const x=30+i*(w-48)/(history.length-1),y=h-24-(v.p-min)/span*(h-48);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#a8bacb';ctx.font='12px system-ui';ctx.fillText('$'+min.toPrecision(5),34,h-6);ctx.fillText('$'+max.toPrecision(5),34,15);$('chartStatus').textContent=history.length+' qiymət qeydi · yalnız bu brauzerdə saxlanılır.'}
 function parseAmount(v){const s=String(v).trim();if(!/^\d+(\.\d{1,6})?$/.test(s))throw Error('Məbləğ maksimum 6 decimal olmalıdır.');const [w,f='']=s.split('.');const n=BigInt(w)*SCALE+BigInt((f+'000000').slice(0,6));if(n<=0n)throw Error('Məbləğ sıfırdan böyük olmalıdır.');return n.toString();}
 function isNile(){const hosts=[tw?.fullNode?.host,tw?.solidityNode?.host,tw?.eventServer?.host].join(' ').toLowerCase();return hosts.includes('nile');}
 function normalizeAddress(a){return tw.address.toHex(a).toLowerCase();}
@@ -159,7 +170,9 @@ async function readPrice(){
  if(tr===0n||qr===0n)throw Error('Pool rezervləri sıfırdır.');
  priceScaled=qr*USD_SCALE/tr;
  $('unitPrice').textContent=usd(priceScaled);
- show('priceStatus','Pool nisbəti əsasında hesablandı (1 Nile test USDT = 1 USD fərziyyəsi). Nəzəri göstəricidir; böyük balansın hamısının bu qiymətə satıla biləcəyini göstərmir.');
+ $('marketCap').textContent=usd(TOTAL_SUPPLY*priceScaled/SCALE);
+ savePricePoint();
+ show('priceStatus','Pool nisbəti əsasında hesablandı (1 Nile test USDT = 1 USD fərziyyəsi). Real bazar qiyməti deyil.');
 }
 async function refresh(){
  if(!acct)return;
@@ -235,6 +248,7 @@ $('copy').onclick=async()=>{
 };
 $('slippage').onchange=()=>{lastQuote=null;$('swap').disabled=true;$('quote').textContent='—';};
 setDirection('sell');
+drawChart();
 </script>
 </body>
 </html>
