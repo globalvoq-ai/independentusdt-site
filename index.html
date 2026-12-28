@@ -149,6 +149,9 @@ async function connect(){
   if(!isNile())throw Error('TronLink şəbəkəsini TRON Nile Testnet edin.');
   acct=tw.defaultAddress?.base58;
   if(!acct||!tw.isAddress(acct))throw Error('Cüzdan ünvanı alınmadı.');
+  // TronLink injects the active account; set it explicitly so TronWeb v6 has both base58 and hex defaults.
+  if(typeof tw.setAddress==='function') tw.setAddress(acct);
+  if(!tw.defaultAddress?.hex) throw Error('TronWeb hesabının HEX ünvanı təyin edilmədi. Cüzdanı yenidən qoşun.');
   [coin,quoteCoin,pair,router]=await Promise.all([
    tw.contract(tokenAbi,TOKEN),tw.contract(tokenAbi,QUOTE),tw.contract(pairAbi,PAIR),tw.contract(routerAbi,ROUTER)
   ]);
@@ -215,26 +218,32 @@ async function getQuote(){
 }
 async function executeSwap(){
  if(busy||!acct||!lastQuote)return;busy=true;$('swap').disabled=true;$('getQuote').disabled=true;
+ let stage='Cüzdan/şəbəkə yoxlanışı';
  try{
   if(!isNile()||tw.defaultAddress?.base58!==acct)throw Error('Şəbəkə və ya cüzdan dəyişib.');
   if(lastQuote.dir!==dir||parseAmount($('swapAmount').value)!==lastQuote.input)throw Error('Məbləğ/istiqamət dəyişib. Yeni qiymət təklifi alın.');
   const inputToken=dir==='sell'?coin:quoteCoin,amount=BigInt(lastQuote.input);
-  if(big(await inputToken.balanceOf(acct).call())<amount)throw Error('Swap üçün balans kifayət deyil.');
+  stage='Token balansının yoxlanması';
+  if(big(await inputToken.balanceOf(acct).call({from:acct}))<amount)throw Error('Swap üçün balans kifayət deyil.');
   const slip=BigInt(Math.round(Number($('slippage').value)*100)),minOut=BigInt(lastQuote.output)*(10000n-slip)/10000n;
   if(minOut<=0n)throw Error('Minimum çıxış sıfırdır.');
   if(!confirm('NILE TESTNET SWAP\n'+$('direction').textContent+'\nDaxil: '+units(amount)+'\nTəxmini çıxış: '+units(lastQuote.output)+'\nMinimum çıxış: '+units(minOut)+'\nSlippage: '+$('slippage').value+'%\n\nDavam edilsin?'))return;
-  let allowance=big(await inputToken.allowance(acct,ROUTER).call());
+  stage='Router allowance yoxlanışı';
+  let allowance=big(await inputToken.allowance(acct,ROUTER).call({from:acct}));
   if(allowance<amount){
-   show('swapStatus','Router üçün token icazəsini TronLink-də təsdiqləyin.');
-   await inputToken.approve(ROUTER,amount.toString()).send({feeLimit:100000000,shouldPollResponse:true});
-   allowance=big(await inputToken.allowance(acct,ROUTER).call());if(allowance<amount)throw Error('Approve təsdiqlənmədi.');
+   stage='Approve əməliyyatının hazırlanması';
+   show('swapStatus','Router üçün icazəni TronLink-də təsdiqləyin. Bu yalnız seçilmiş token məbləğinə icazə verir.');
+   await inputToken.approve(ROUTER,amount.toString()).send({feeLimit:50000000,callValue:0,shouldPollResponse:true});
+   stage='Approve təsdiqinin yoxlanması';
+   allowance=big(await inputToken.allowance(acct,ROUTER).call({from:acct}));if(allowance<amount)throw Error('Approve təsdiqlənmədi.');
   }
   if(!isNile()||tw.defaultAddress?.base58!==acct)throw Error('Şəbəkə və ya cüzdan dəyişib.');
+  stage='Swap əməliyyatının göndərilməsi';
   show('swapStatus','Swap əməliyyatını TronLink-də təsdiqləyin.');
-  const tx=await router.swapExactTokensForTokens(amount.toString(),minOut.toString(),lastQuote.path,acct,Math.floor(Date.now()/1000)+600).send({feeLimit:150000000,shouldPollResponse:true});
+  const tx=await router.swapExactTokensForTokens(amount.toString(),minOut.toString(),lastQuote.path,acct,Math.floor(Date.now()/1000)+600).send({feeLimit:100000000,callValue:0,shouldPollResponse:true});
   show('swapStatus','Swap göndərildi. TxID: '+(tx.txid||tx.transaction?.txID||JSON.stringify(tx)));
   lastQuote=null;$('quote').textContent='—';await refresh();
- }catch(e){show('swapStatus','Swap alınmadı: '+(e.message||String(e)),true);lastQuote=null;}
+ }catch(e){show('swapStatus','Swap alınmadı ('+stage+'): '+(e?.message||String(e)),true);lastQuote=null;}
  finally{busy=false;$('getQuote').disabled=!acct;$('swap').disabled=!acct||!lastQuote;}
 }
 $('connect').onclick=connect;$('disconnect').onclick=()=>location.reload();$('refresh').onclick=refresh;
